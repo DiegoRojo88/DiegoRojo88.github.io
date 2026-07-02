@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diego García Rojo · Industrial & Systems Engineering Portfolio</title>
+<meta name="description" content="Industrial and Systems Engineering student at Tec de Monterrey. Process improvement, data analytics and supply chain projects with measurable, real-world results.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1D1D1F;
+  --muted:#6E6E73;
+  --faint:#86868B;
+  --bg:#FFFFFF;
+  --band:#F5F5F7;
+  --hairline:#D2D2D7;
+  --red:#D93A2C;
+  --red-soft:#FBEDEB;
+  --red-deep:#A82A1F;
+  --blue:#0071E3;
+  --green:#1D7A55;
+  --amber:#B07A0E;
+  --radius:24px;
+  --pill:980px;
+  --max:1080px;
+  --hover-shadow:0 20px 40px rgba(0,0,0,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.6;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4{font-family:'Manrope',sans-serif;letter-spacing:-0.025em;line-height:1.1}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* ---------- Navigation ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(251,251,253,.82);
+  backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(0,0,0,.08);
+}
+.nav-inner{
+  max-width:var(--max);margin:0 auto;padding:0 24px;
+  height:48px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{font-family:'Manrope',sans-serif;font-weight:800;font-size:15px;color:var(--ink);white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand .dot{color:var(--red)}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  font-size:12px;font-weight:500;color:var(--muted);
+  padding:6px 12px;border-radius:var(--pill);white-space:nowrap;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--ink);text-decoration:none}
+.nav-links a.active{color:var(--ink);font-weight:600}
+
+/* ---------- Hero ---------- */
+.hero{padding:150px 0 96px}
+.hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:64px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:500;color:var(--muted);margin-bottom:26px;
+}
+.eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(2.9rem,6.4vw,4.6rem);font-weight:800;letter-spacing:-0.035em;margin-bottom:14px}
+.hero h1 .dot{color:var(--red)}
+.hero .tagline{
+  font-size:clamp(1.35rem,2.6vw,1.75rem);font-weight:700;font-family:'Manrope',sans-serif;
+  letter-spacing:-0.02em;color:var(--faint);line-height:1.3;margin-bottom:22px;
+}
+.hero .tagline em{font-style:normal;color:var(--ink)}
+.hero p.lead{font-size:16px;color:var(--muted);max-width:52ch;margin-bottom:32px}
+.cta-row{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:500;padding:11px 22px;border-radius:var(--pill);
+  transition:background .2s, opacity .2s;cursor:pointer;border:none;
+}
+.btn:hover{text-decoration:none}
+.btn:active{opacity:.8}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-deep)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--hairline)}
+.btn-ghost:hover{background:var(--band)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:#0060C2}
+.tlink{font-size:14px;font-weight:500;color:var(--blue);white-space:nowrap}
+.tlink::after{content:' \203A';font-weight:600}
+.hero-photo{position:relative;justify-self:end;width:min(360px,100%)}
+.hero-photo .frame{border-radius:32px;overflow:hidden;aspect-ratio:4/4.6}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:62% 20%}
+.hero-photo .chip{
+  position:absolute;left:-18px;bottom:26px;
+  background:#fff;border-radius:16px;padding:12px 18px;
+  box-shadow:0 12px 32px rgba(0,0,0,.12);
+  font-size:12.5px;font-weight:600;line-height:1.4;
+}
+.hero-photo .chip small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+
+/* ---------- Stats band ---------- */
+.stats{background:var(--band);padding:56px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px 24px}
+.stat{padding-left:20px;border-left:1px solid var(--hairline)}
+.stat .num{font-family:'Manrope',sans-serif;font-weight:800;font-size:42px;letter-spacing:-0.03em;line-height:1.05}
+.stat .num.red{color:var(--red)}
+.stat .lbl{font-size:13px;color:var(--muted);margin-top:6px;max-width:24ch}
+
+/* ---------- Sections ---------- */
+section{padding:104px 0}
+section.band{background:var(--band)}
+.sec-head{max-width:660px;margin:0 auto 56px;text-align:center}
+.sec-kicker{
+  font-size:12px;font-weight:700;color:var(--red);
+  text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px;
+}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3.1rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:14px}
+.sec-head h2 .g{color:var(--faint)}
+.sec-head p{color:var(--muted);font-size:16px}
+
+/* ---------- Filters ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;justify-content:center}
+.filter{
+  font-size:13px;font-weight:500;color:var(--muted);background:var(--band);
+  border:none;border-radius:var(--pill);
+  padding:9px 18px;cursor:pointer;transition:all .2s;font-family:inherit;
+}
+section.band .filter{background:#fff}
+.filter:hover{color:var(--ink)}
+.filter.on{background:var(--ink);color:#fff}
+
+/* ---------- Project cards (flat tiles) ---------- */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{
+  background:var(--band);border-radius:var(--radius);padding:30px 30px 26px;
+  cursor:pointer;transition:transform .3s cubic-bezier(.3,.7,.3,1), box-shadow .3s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--hover-shadow)}
+.card.hide{display:none}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:14px}
+.tag{
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;
+  color:var(--faint);padding:2px 0;
+}
+.tag.competition{color:var(--red)}
+.tag.current{color:var(--amber)}
+.chev{
+  flex-shrink:0;width:30px;height:30px;border-radius:50%;background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .35s cubic-bezier(.3,.7,.3,1);
+}
+.card.open .chev{transform:rotate(180deg)}
+.chev svg{width:14px;height:14px;stroke:var(--muted)}
+.card.open .chev svg{stroke:var(--red)}
+.card h3{font-size:20px;font-weight:700;margin-bottom:4px;letter-spacing:-0.02em}
+.card .meta{font-size:13px;color:var(--faint);margin-bottom:12px}
+.card .summary{font-size:14.5px;color:var(--muted)}
+.card .headline-metrics{display:flex;flex-wrap:wrap;gap:22px;margin-top:18px}
+.hm{display:flex;flex-direction:column}
+.hm .v{font-family:'Manrope',sans-serif;font-weight:800;font-size:21px;letter-spacing:-0.02em;color:var(--red)}
+.hm .k{font-size:11.5px;color:var(--faint)}
+.card-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.3,.7,.3,1)}
+.card.open .card-body{grid-template-rows:1fr}
+.card-body-inner{overflow:hidden}
+.card-body-content{padding-top:22px;margin-top:20px;border-top:1px solid var(--hairline)}
+.detail-block{margin-bottom:18px}
+.detail-block h4{
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--faint);margin-bottom:7px;font-family:'Inter',sans-serif;
+}
+.detail-block p, .detail-block li{font-size:14px;color:var(--ink);line-height:1.65}
+.detail-block ul{list-style:none}
+.detail-block li{padding-left:18px;position:relative;margin-bottom:5px}
+.detail-block li::before{content:'';position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--red)}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack span{font-size:12px;font-weight:500;background:#fff;color:var(--muted);padding:6px 13px;border-radius:var(--pill)}
+.phase{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:10px}
+.phase h5{font-family:'Manrope',sans-serif;font-size:14px;font-weight:700;margin-bottom:4px}
+.phase p{font-size:13.5px;color:var(--muted)}
+
+/* ---------- Timeline (experience) ---------- */
+.timeline{position:relative;max-width:780px;margin:0 auto}
+.timeline::before{content:'';position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--hairline)}
+.titem{position:relative;padding:0 0 40px 40px}
+.titem:last-child{padding-bottom:0}
+.titem::before{
+  content:'';position:absolute;left:0;top:7px;width:11px;height:11px;border-radius:50%;
+  background:var(--red);
+}
+.titem .when{font-size:12.5px;font-weight:600;color:var(--faint);margin-bottom:4px}
+.titem h3{font-size:18px;font-weight:700;letter-spacing:-0.015em}
+.titem .org{font-size:14px;color:var(--muted);font-weight:500;margin-bottom:8px}
+.titem .org b{color:var(--ink);font-weight:600}
+.titem p, .titem li{font-size:14px;color:var(--muted);line-height:1.6}
+.titem ul{list-style:none;margin-top:4px}
+.titem li{padding-left:16px;position:relative;margin-bottom:4px}
+.titem li::before{content:'';position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--hairline)}
+.badge-now{
+  display:inline-block;font-size:11px;font-weight:700;color:var(--green);
+  vertical-align:1px;margin-left:8px;text-transform:uppercase;letter-spacing:.06em;
+}
+.edu-card{
+  background:#fff;border-radius:var(--radius);padding:34px;
+  display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;
+  max-width:780px;margin:0 auto 56px;
+}
+.edu-card h3{font-size:20px;margin-bottom:3px;letter-spacing:-0.02em}
+.edu-card .org{color:var(--muted);font-size:14px;margin-bottom:14px}
+.edu-card .grades{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.edu-card .grades span{font-size:12px;background:var(--band);color:var(--muted);padding:6px 13px;border-radius:var(--pill);font-weight:500}
+.gpa{text-align:center;border-left:1px solid var(--hairline);padding:6px 0 6px 28px;min-width:140px}
+.gpa .v{font-family:'Manrope',sans-serif;font-weight:800;font-size:40px;letter-spacing:-0.03em;color:var(--red)}
+.gpa .k{font-size:12px;color:var(--muted);font-weight:500}
+
+/* ---------- Skills ---------- */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.skill-card{background:var(--band);border-radius:var(--radius);padding:30px}
+.skill-card h3{font-size:16px;font-weight:700;margin-bottom:16px;letter-spacing:-0.01em}
+.skill-card h3 .ic{display:none}
+.skill-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.06);font-size:14px}
+.skill-row:last-child{border-bottom:none}
+.skill-row .lvl{font-size:12px;font-weight:600;color:var(--faint)}
+.skill-row .lvl.adv{color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{font-size:13px;background:#fff;color:var(--ink);padding:7px 14px;border-radius:var(--pill);font-weight:500}
+.lang-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.06);font-size:14px}
+.lang-row:last-child{border-bottom:none}
+.lang-row .cert{font-size:12px;color:var(--faint)}
+.lang-row .lvl-pill{font-size:12px;font-weight:700;background:#fff;padding:5px 12px;border-radius:var(--pill)}
+.lang-row .lvl-pill.native{color:var(--red)}
+
+/* ---------- Certifications / belts ---------- */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:40px}
+.cert{
+  background:var(--band);border-radius:var(--radius);padding:26px;
+  display:flex;gap:18px;align-items:center;color:var(--ink);
+  transition:transform .3s cubic-bezier(.3,.7,.3,1), box-shadow .3s;
+}
+a.cert:hover{text-decoration:none;transform:translateY(-3px);box-shadow:var(--hover-shadow)}
+.belt{width:44px;height:44px;border-radius:50%;flex-shrink:0;background:transparent}
+.belt.green{border:11px solid var(--green)}
+.belt.yellow{border:11px solid #E3A812}
+.belt.black{border:11px solid var(--ink)}
+.belt.plain{border:11px solid var(--hairline)}
+.cert h3{font-size:15px;font-weight:700;line-height:1.3;letter-spacing:-0.01em}
+.cert .sub{font-size:12.5px;color:var(--faint);margin-top:2px}
+.cert .view{font-size:12.5px;font-weight:500;color:var(--blue);margin-top:6px;display:inline-block}
+.cert .view::after{content:' \203A';font-weight:600}
+.cert .prog{font-size:12px;font-weight:600;color:var(--amber);margin-top:6px;text-transform:uppercase;letter-spacing:.06em}
+
+/* ---------- Awards ---------- */
+.award-feature{
+  background:var(--ink);
+  border-radius:28px;padding:56px;color:#fff;margin-bottom:18px;
+  display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center;
+}
+.award-feature .big-rank{
+  font-family:'Manrope',sans-serif;font-weight:800;
+  font-size:clamp(4rem,9vw,6.5rem);letter-spacing:-0.04em;line-height:1;
+  color:var(--red);
+}
+.award-feature .big-rank small{display:block;font-size:13px;font-weight:600;color:rgba(255,255,255,.5);letter-spacing:.08em;text-transform:uppercase;margin-top:6px}
+.award-feature h3{font-size:clamp(1.35rem,2.8vw,1.8rem);font-weight:800;margin-bottom:10px;letter-spacing:-0.02em}
+.award-feature p{font-size:15px;color:rgba(255,255,255,.66);max-width:58ch}
+.award-feature .pillrow{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px}
+.award-feature .pillrow span{font-size:12.5px;font-weight:500;color:rgba(255,255,255,.5)}
+.award-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.award{background:#fff;border-radius:var(--radius);padding:28px}
+.award .yr{font-size:12px;font-weight:700;color:var(--red);margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em}
+.award h3{font-size:16px;font-weight:700;margin-bottom:6px;letter-spacing:-0.01em}
+.award p{font-size:13.5px;color:var(--muted)}
+
+/* ---------- Interests / leadership ---------- */
+.lead-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:18px}
+.leadc{background:#fff;border-radius:var(--radius);padding:28px}
+.leadc .role{font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.09em;margin-bottom:8px}
+.leadc h3{font-size:16px;font-weight:700;margin-bottom:4px;letter-spacing:-0.01em}
+.leadc .when{font-size:12.5px;color:var(--faint);margin-bottom:8px}
+.leadc p{font-size:13.5px;color:var(--muted)}
+
+/* ---------- Contact ---------- */
+.contact{background:var(--ink);color:#fff;padding:120px 0;text-align:center}
+.contact h2{font-size:clamp(2.2rem,5.4vw,3.6rem);font-weight:800;letter-spacing:-0.035em;margin-bottom:16px}
+.contact h2 .dot{color:var(--red)}
+.contact p{color:rgba(255,255,255,.62);max-width:52ch;margin:0 auto 36px;font-size:16px}
+.contact-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:52px;justify-content:center}
+.contact-meta{display:flex;flex-wrap:wrap;gap:14px 32px;font-size:13.5px;color:rgba(255,255,255,.5);justify-content:center}
+.contact-meta a{color:rgba(255,255,255,.85)}
+footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.1);padding:24px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px;color:rgba(255,255,255,.35)}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s cubic-bezier(.3,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:880px){
+  .hero{padding:128px 0 72px}
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero-photo{justify-self:start;width:min(300px,80%)}
+  .cards{grid-template-columns:1fr}
+  .edu-card{grid-template-columns:1fr}
+  .gpa{border-left:none;border-top:1px solid var(--hairline);padding:18px 0 0;text-align:left;min-width:auto}
+  .award-feature{grid-template-columns:1fr;gap:24px;padding:40px}
+  section{padding:72px 0}
+  .sec-head{text-align:left;margin-left:0}
+  .filters{justify-content:flex-start}
+}
+@media (max-width:560px){
+  .nav-links a{padding:6px 8px;font-size:11.5px}
+  .hero-photo .chip{left:10px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#home">Diego García Rojo<span class="dot">.</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Education &amp; Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#awards">Awards &amp; Interests</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="pulse"></span>Open to opportunities · Class of 2027</span>
+      <h1>Engineering that<br>proves itself<span class="dot">.</span></h1>
+      <p class="tagline">Industrial &amp; Systems Engineering student who ships <em>measurable results</em>, not just reports.</p>
+      <p class="lead" id="heroLead"></p>
+      <div class="cta-row">
+        <a class="btn btn-red" href="#projects">See the work</a>
+        <a class="btn btn-ghost" href="assets/DiegoA_Garcia_Rojo_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+        <a class="tlink" href="https://www.linkedin.com/in/diegogrojo" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="hero-photo reveal">
+      <div class="frame"><img src="assets/diego.jpg" alt="Diego Antonio García Rojo"></div>
+      <div class="chip">Torreón, MX → Europe-bound<small>ES · EN · FR · DE</small></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= STATS ================= -->
+<div class="stats">
+  <div class="wrap stats-grid" id="statsGrid"></div>
+</div>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">Projects</div>
+      <h2>Real clients. <span class="g">Quantified outcomes.</span></h2>
+      <p>Every engagement below was delivered for a real organization and validated with its leadership. Click any card to expand the full case.</p>
+    </div>
+    <div class="filters reveal" id="projectFilters"></div>
+    <div class="cards" id="projectCards"></div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION & EXPERIENCE ================= -->
+<section class="band" id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">Education &amp; Experience</div>
+      <h2>The track record <span class="g">so far.</span></h2>
+      <p>Formal roles, consulting engagements and the academic base behind them.</p>
+    </div>
+    <div class="edu-card reveal" id="eduCard"></div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">Skills</div>
+      <h2>The toolkit. <span class="g">Built on real projects.</span></h2>
+      <p>Built through client projects, not just coursework. Certifications link to the original documents.</p>
+    </div>
+    <div class="skills-grid" id="skillsGrid"></div>
+    <div class="cert-grid" id="certGrid"></div>
+  </div>
+</section>
+
+<!-- ================= AWARDS & INTERESTS ================= -->
+<section class="band" id="awards">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">Awards &amp; Interests</div>
+      <h2>Recognition. <span class="g">And what drives me.</span></h2>
+    </div>
+    <div id="awardFeature"></div>
+    <div class="award-grid" id="awardGrid"></div>
+    <div class="lead-grid" id="leadGrid"></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's build something measurable<span class="dot">.</span></h2>
+    <p>Recruiting for operations, supply chain, BI or process improvement? Looking for a collaborator on an international project? I answer fast.</p>
+    <div class="contact-row">
+      <a class="btn btn-red" href="mailto:rojodiego023@gmail.com">Email me</a>
+      <a class="btn btn-blue" href="https://www.linkedin.com/in/diegogrojo" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="contact-meta">
+      <span>rojodiego023@gmail.com</span>
+      <span>+52 871 243 9858</span>
+      <span>Torreón, Coahuila, México</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Diego Antonio García Rojo</span>
+    <span>Designed with intent. Built to be measured.</span>
+  </div>
+</footer>
+<script>
+/* ==========================================================================
+   PORTFOLIO DATA
+   This is the ONLY block you need to edit to update the site.
+   Add a new project: copy any object inside DATA.projects and edit it.
+   Add a new role: copy an object inside DATA.timeline.
+   The layout rebuilds itself automatically.
+   ========================================================================== */
+const DATA = {
+
+  heroLead: "Third-year Industrial & Systems Engineering student at Tec de Monterrey and president of IISE Chapter 880. I work at the intersection of process improvement, data analytics and supply chain, with Lean Six Sigma as the backbone. Eight client engagements so far; every one of them left a number behind.",
+
+  stats: [
+    { num: "1st", label: "Place, IISE National Challenge 2025 (~275 teams)", red: true },
+    { num: "8", label: "Client engagements with validated results" },
+    { num: "90.76", label: "GPA /100, official Tec transcript" },
+    { num: "4", label: "Languages: ES · EN C1 · FR B1 · DE B1" }
+  ],
+
+  /* tag options: "client" | "competition" | "research"  ·  current: true adds an In progress pill */
+  projects: [
+    {
+      tag: "competition", tagLabel: "Competition · 1st place",
+      title: "FuelGuard / ORTA SmartRoute",
+      meta: "Transportes ORTA · Team lead (5 people) · Apr 2025",
+      summary: "Fuel optimization system for a heavy-cargo fleet. Won 1st place nationally at the IISE Challenge 2025 against ~275 competitors.",
+      metrics: [
+        { v: "8.04%", k: "Projected fuel reduction" },
+        { v: "$106K MXN", k: "Annual savings, one route" },
+        { v: "1st / ~275", k: "National ranking" }
+      ],
+      problem: "Fuel is the single largest variable cost for Transportes ORTA's fleet, but consumption varied widely between drivers on identical routes with no way to explain or manage the gap.",
+      approach: [
+        "Built a context-adjusted fuel consumption model using multiple linear regression (distance, cargo weight, trip duration).",
+        "Ran 200 bootstrap simulations to validate savings estimates at a 95% confidence interval.",
+        "Prototyped the ORTA SmartRoute app with a per-driver EcoScore and a 40/60 bonus scheme to align incentives.",
+        "Delivered a Power BI dashboard for fleet-level monitoring."
+      ],
+      results: "8.04% projected fuel reduction and $106,047 MXN in annual savings on the Puebla–Cuautitlán route alone, scalable fleet-wide. Judged by ORTA executives and Tec faculty; ranked 1st nationally.",
+      stack: ["Multiple regression", "Bootstrap simulation", "Power BI", "Excel", "Incentive design"]
+    },
+    {
+      tag: "client", tagLabel: "Client project · Team lead",
+      title: "Adaptive Supply Chain: Bogotá → Monterrey",
+      meta: "Kalisch Alonso Agencias Aduanales · May – Jun 2026",
+      summary: "Redesigned a single-supplier international supply chain: alternate routing, formalized safety stock and a national distribution network.",
+      metrics: [
+        { v: "85→98%", k: "OTIF projected" },
+        { v: "−70%", k: "Annual operational risk" },
+        { v: "26→23 d", k: "Lead time" }
+      ],
+      problem: "100% dependency on a single supplier in Bogotá for silica sand (60% of volume), epoxy resins and polyurethane paints. OTIF sat at 85% with a 26-day lead time, no alternate routes and no formalized safety stock.",
+      approach: [
+        "Designed the full route: Bogotá → Port of Cartagena → Port of Altamira → Monterrey → national distribution (CDMX, Querétaro, Saltillo, Tijuana, Campeche).",
+        "Calculated a 29,108 kg safety stock and a 58,216 kg reorder point, covering 15 days of continuous production.",
+        "Modeled cost and transit time per route and destination to optimize the network, under FCA Incoterms with a HAZMAT-certified 3PL.",
+        "Validated the design directly with the owner, Eduardo Kalisch, who also mentored the team on international trade and customs operations."
+      ],
+      results: "Projected OTIF from 85% to 98%, service level from 88% to 97%, 70% reduction in annual operational risk and lead time from 26 to 23 days.",
+      stack: ["Supply chain design", "Safety stock modeling", "Incoterms (FCA)", "Route costing", "Risk analysis"]
+    },
+    {
+      tag: "client", tagLabel: "Client project · Two phases",
+      title: "Hospital María del Carmen",
+      meta: "High-specialty hospital · Team lead (5 engineers) · Feb – May 2026",
+      summary: "End-to-end hospital operations engagement: mass-casualty admissions modeling, then a full ISO 7101 clinical quality audit with lean interventions.",
+      metrics: [
+        { v: "52→75%", k: "Admissions OEE target" },
+        { v: "−60%", k: "Medication error target" },
+        { v: "18→5 min", k: "Triage time target" }
+      ],
+      phases: [
+        { h: "Phase 1 · Admissions under mass-casualty stress",
+          p: "The hospital sits on one of the region's highest-accident-rate highways with no formal MCI protocol. We modeled a 20-victims-in-30-minutes scenario with an M/D/1 queuing model: utilization factor ρ = 2.3 (a collapsed system) and ~70 minutes of admissions wait for patient #20. Baseline OEE: 52%, one active admissions window, 3.5 min per patient, 40% document reprint rate." },
+        { h: "Phase 2 · Clinical quality, ISO 7101:2023",
+          p: "Full audit of the surgical and emergency departments across 39 weighted criteria: 27.2% compliance (critical). Key gaps: 2.5 medication errors per 100 administrations (target 1.0) and 47 min medication lead time (target 30). Designed 5S, Standard Work, Poka-Yoke controls and a Kanban dispensing system, plus an electronic prescribing (CPOE) roadmap." }
+      ],
+      results: "A 3-horizon intervention plan (0–18 months) projecting admissions capacity from 10 to ≥30 patients/hour, triage from 18 to 5 minutes, OEE from 52% to ≥75% and a 60% reduction in medication errors, with no major technology investment required. Presented to hospital administration and clinical leadership.",
+      stack: ["AnyLogic", "M/D/1 queuing", "ISO 7101:2023", "SLR (PubMed, Scopus)", "5S", "Poka-Yoke", "Kanban", "VSM", "A3"]
+    },
+    {
+      tag: "client", tagLabel: "Client project",
+      title: "RedIngredient: Order Tracking System",
+      meta: "Flavorchem México · Sep – Nov 2025",
+      summary: "Python/Streamlit app that centralized logistics document validation for US–Mexico cross-border flows, backed by a full value stream analysis.",
+      metrics: [
+        { v: "−34.7%", k: "Projected lead time" },
+        { v: "+52.9%", k: "Projected throughput" },
+        { v: "−62.9%", k: "Projected waiting time" }
+      ],
+      problem: "30% of purchase orders had no real-time tracking; manual records caused 2 to 3 reworks per week. The current-state VSM showed a 314-minute lead time with only 23% value-added time.",
+      approach: [
+        "Mapped the full logistics documentation workflow (VSM) and ran DOWNTIME, Ishikawa, Pareto and FMEA analyses.",
+        "Built RedIngredient, a Python/Streamlit app for document validation, PO-level traceability and cloud sync (OneDrive/Azure).",
+        "Delivered a Power BI dashboard of logistics KPIs: cycle time, service level, inventory accuracy."
+      ],
+      results: "Future-state VSM projects a 34.7% lead time reduction, 62.9% less waiting time and 52.9% higher throughput. Validated with company leadership at this 54-year-old Chicago–Torreón ingredients manufacturer.",
+      stack: ["Python", "Streamlit", "VSM", "FMEA", "Power BI", "OneDrive/Azure"]
+    },
+    {
+      tag: "client", tagLabel: "Client project",
+      title: "Black Box ZF: SAP Inventory Intelligence",
+      meta: "ZF Automotive, Gómez Palacio · Aug – Sep 2025",
+      summary: "Python automation that turns raw SAP exports into a full inventory intelligence package, recognized as scalable across ZF plants.",
+      metrics: [
+        { v: "17+", k: "Analysis sheets auto-generated" },
+        { v: "100%", k: "Manual classification automated" }
+      ],
+      problem: "SAP inventory exports at this Tier-1 automotive supplier were missing key fields, making strategic KPIs impossible to calculate and forcing slow, error-prone manual classification.",
+      approach: [
+        "Built a Python pipeline (pandas, numpy, openpyxl) that cleans SAP data, maps columns and classifies materials into Raw Material, Semi-Finished and Finished Goods.",
+        "Automated Days on Hand (DOH) calculation and statistical outlier detection.",
+        "Produced an Excel deliverable with 17+ analysis sheets plus a Power BI dashboard of shortages and excess inventory by business unit, OEM and plant."
+      ],
+      results: "Fully automated a manual process and standardized logistics criteria in a format ZF recognized as replicable across other plants. Validated with planners and plant managers.",
+      stack: ["Python", "pandas", "numpy", "openpyxl", "SAP data", "Power BI"]
+    },
+    {
+      tag: "client", tagLabel: "Client project",
+      title: "Digital Failure Reporting on the Shop Floor",
+      meta: "Workwear Outfitters · Mar – Jun 2025",
+      summary: "Real-time digital logbook that cleaned up machine failure data distorted by false reports, paired with statistical analysis and operator training.",
+      metrics: [
+        { v: "~40%", k: "Reduction in false failure reports" }
+      ],
+      problem: "Operators were falsely reporting machine failures to take unauthorized breaks, distorting maintenance data and hiding the plant's real reliability picture.",
+      approach: [
+        "Replaced the fragmented manual system with a real-time digital failure-reporting logbook on the production floor.",
+        "Ran statistical analysis on logbook data to quantify patterns by shift and identify high-frequency stations.",
+        "Created visual training materials (posters and manuals adapted for desktop and tablet) and ran workshops with operators."
+      ],
+      results: "Roughly 40% reduction in false machine failure reports, restoring trust in maintenance data. Presented directly to company supervisors.",
+      stack: ["Power BI", "Digital logbooks", "Statistical analysis", "Training design"]
+    },
+    {
+      tag: "research", tagLabel: "Research collaboration",
+      title: "Nanostore Financial Viability: MIT–LiftLab",
+      meta: "MIT LiftLab × Tec de Monterrey · Oct – Dec 2024",
+      summary: "Financial viability analysis of nanostores in Mexico's informal economy, combining primary field surveys with INEGI data and iterative regression modeling.",
+      metrics: [
+        { v: "~90%", k: "Of Mexico's economy is informal" },
+        { v: "5", k: "Actionable recommendations delivered" }
+      ],
+      problem: "Nanostores (small neighborhood grocery stores) anchor Mexico's informal economy, yet their financial survival drivers are poorly understood, limiting credit access and support programs.",
+      approach: [
+        "Collected primary survey data from nanostores in Torreón and integrated INEGI secondary data.",
+        "Ran extensive data cleaning, variable selection and iterative multiple regression, improving R² each cycle.",
+        "Visualized trends in R and Tableau and built a Financial Education and Credit Model."
+      ],
+      results: "Key findings: nanostores operating from owned premises show greater financial stability, and electronic payment adoption correlates with lower economic vulnerability. Delivered 5 actionable recommendations on credit access, training and technology adoption.",
+      stack: ["R", "Tableau", "Multiple regression", "INEGI data", "Field surveys"]
+    },
+    {
+      tag: "client", tagLabel: "Client project · DMAIC",
+      title: "Calf-Rearing Operations: Establo San Manuel",
+      meta: "LALA dairy supplier, ~800 cows · Feb – Mar 2025",
+      summary: "Full DMAIC engagement in the calf-rearing area of a dairy farm supplying LALA daily, delivering digital logbooks and a KPI framework from scratch.",
+      metrics: [
+        { v: "<5%", k: "Neonatal mortality KPI target" },
+        { v: "9", k: "Digital logbooks deployed" },
+        { v: "6", k: "Improvement proposals" }
+      ],
+      problem: "The calf-rearing area (~153 calves in individual pens) ran with no historical data, no KPIs and a critically overloaded veterinarian working 6 to 7 days a week.",
+      approach: [
+        "Applied full DMAIC with SIPOC, Ishikawa root-cause analysis, SWOT and sector benchmarking against dairy best practices.",
+        "Designed 9 digital logbooks per sub-area: birth, feeding, health, mortality, welfare, hygiene, water, milk replacer and colostrum.",
+        "Built a KPI framework across 5 operational domains with quantified targets, including neonatal mortality <5%, daily weight gain >800 g and successful calving rate >90%."
+      ],
+      results: "Six improvement proposals delivered, including route optimization, layout reorganization and sensor-based monitoring projected to cut direct observation time by 20%. Mortality was already trending from 46 deaths (Aug 2024) toward 2 (Feb 2025); the KPI framework locks that trajectory in.",
+      stack: ["DMAIC", "SIPOC", "Ishikawa", "SWOT", "Benchmarking", "KPI design", "Excel"]
+    },
+    {
+      tag: "client", tagLabel: "Client project · DOE",
+      title: "User-Centered Chair Design with DOE",
+      meta: "Casa Hogar Elena Domene · Aug – Dec 2024",
+      summary: "Designed and built a custom adjustable chair for an 11-year-old resident of a girls' home, taking a full engineering innovation pipeline to a validated physical prototype.",
+      metrics: [
+        { v: "27", k: "Design combinations evaluated" },
+        { v: "5", k: "Expert validation panel" }
+      ],
+      problem: "A resident of the home needed adjustable, ergonomic furniture that standard products could not provide, on a build-it-yourself budget.",
+      approach: [
+        "Ideation with the 6-3-5 technique and de Bono's Six Thinking Hats.",
+        "Evaluated 27 design combinations through a morphological matrix, then selected the winning concept with Design of Experiments (DOE).",
+        "Built and iterated a physical prototype: single-leg adjustable-height chair with a padded purple seat, matching the user's own preferences (12mm plywood, pine, PTR, aluminum plates)."
+      ],
+      results: "Prototype validated by a 5-person panel: the end user (11), her tutor, a schoolteacher and two industrial designers. Feedback on ergonomics, stability and materials was incorporated across iterations.",
+      stack: ["DOE", "Morphological matrix", "6-3-5", "Six Thinking Hats", "Workshop fabrication"]
+    }
+  ],
+
+  education: {
+    degree: "B.S. in Industrial Engineering, Minor in Systems Engineering",
+    school: "Tecnológico de Monterrey · Campus Laguna · 2023 – 2027 (expected)",
+    coursework: "Relevant coursework: Lean Six Sigma, Design of Experiments, Simulation, Optimization, Supply Chain, Heuristics & Metaheuristics, Data Analytics, Systems Design.",
+    grades: ["Statistical Data Analysis 100/100", "Dynamic Systems Modeling 99/100", "Value with Data Analytics 98/100", "Design of Experiments 91/100"],
+    gpa: "90.76", gpaScale: "/100 · official transcript"
+  },
+
+  timeline: [
+    {
+      when: "May 2026 – Sep 2026", now: true,
+      role: "Process Standardization & Quality Intern",
+      org: "Remote Team Solutions", place: "Torreón, MX",
+      bullets: [
+        "Leading cross-departmental implementation of ISO, SOC 2 and digital compliance standards across the organization.",
+        "Designing and documenting standardized processes and controls to meet certification requirements with all business units.",
+        "Building quality management systems and internal audit frameworks aligned with international regulatory standards.",
+        "Applying Lean Six Sigma to identify process gaps, standardize procedures and drive certification readiness."
+      ]
+    },
+    {
+      when: "Feb 2026 – May 2026",
+      role: "Industrial Engineering Consultant, Healthcare",
+      org: "Hospital María del Carmen", place: "Gómez Palacio, MX",
+      bullets: [
+        "Led a team of 5 engineers through a two-phase operations engagement: mass-casualty admissions modeling and a full ISO 7101 clinical quality audit.",
+        "Full case in the Projects section above."
+      ]
+    },
+    {
+      when: "Jan 2025 – Feb 2026",
+      role: "Administrative & Insurance Operations Assistant",
+      org: "G Rojo Asesores", place: "Torreón, MX",
+      bullets: [
+        "Managed a portfolio of 400+ active property and casualty insurance policies, covering the full billing lifecycle from invoicing to collections.",
+        "Reconciled monthly accounts receivable and improved collection rates through structured, proactive client follow-up.",
+        "Organized policy documentation for compliance in a regulated financial services environment, sharply reducing file retrieval time."
+      ]
+    },
+    {
+      when: "Sep 2025 – Nov 2025",
+      role: "Process Systems Developer",
+      org: "Flavorchem México", place: "Torreón, MX",
+      bullets: [
+        "Built a Python/Streamlit document validation system for US–Mexico cross-border import flows, replacing error-prone manual verification.",
+        "Full case (RedIngredient) in the Projects section above."
+      ]
+    },
+    {
+      when: "Feb 2025 – Feb 2026",
+      role: "Digital Communications & Platform Manager",
+      org: "ASEFILA", place: "Torreón, MX",
+      bullets: [
+        "Managed and secured the association's digital accounts, designed communication strategies and implemented data governance practices."
+      ]
+    },
+    {
+      when: "Mar 2025 – Jun 2025",
+      role: "Process Improvement Analyst",
+      org: "Workwear Outfitters", place: "Torreón, MX",
+      bullets: [
+        "Digital failure reporting and operator training program that cut false machine failure reports by ~40%. Full case in Projects."
+      ]
+    }
+  ],
+
+  skills: {
+    tools: [
+      { name: "Power BI", lvl: "Advanced" },
+      { name: "Tableau", lvl: "Advanced" },
+      { name: "Excel (VBA/Macros)", lvl: "Advanced" },
+      { name: "Python (pandas, numpy, Streamlit)", lvl: "Intermediate" },
+      { name: "SQL", lvl: "Intermediate" },
+      { name: "R · AnyLogic", lvl: "Working" }
+    ],
+    methods: ["Lean Six Sigma", "DMAIC", "DOE", "Value Stream Mapping", "FMEA", "SPC", "Ishikawa & Pareto", "KPI design", "Queuing models", "Metaheuristics (ACO, Tabu, SA)", "Financial modeling", "Process mapping"],
+    languages: [
+      { lang: "Spanish", lvl: "Native", cert: "", native: true },
+      { lang: "English", lvl: "C1", cert: "TOEFL" },
+      { lang: "French", lvl: "B1", cert: "DELF, Alliance Française" },
+      { lang: "German", lvl: "B1", cert: "Goethe-Zertifikat" }
+    ],
+    soft: ["Cross-functional team leadership", "Client-facing advisory", "Risk-aware decision-making", "Written & verbal communication", "Creative problem-solving"]
+  },
+
+  certifications: [
+    { title: "Lean Six Sigma Green Belt", sub: "International Lean Six Sigma · Jun 2025 · ID LGB3246", belt: "green", link: "assets/lean-six-sigma-green-belt.pdf" },
+    { title: "Lean Six Sigma Yellow Belt", sub: "International Lean Six Sigma · Jul 2024", belt: "yellow", link: "assets/lean-six-sigma-yellow-belt.pdf" },
+    { title: "Lean Six Sigma Black Belt", sub: "In progress · expected 2026", belt: "black", progress: true },
+    { title: "MySQL for Data Engineering", sub: "Duke University · Coursera · Dec 2025", belt: "plain" },
+    { title: "Python Basics", sub: "University of Michigan · Coursera · Sep 2025", belt: "plain" },
+    { title: "GSL Classroom ×3", sub: "Tec de Monterrey × PUC Ecuador, U. de los Andes · 2023–2025", belt: "plain" }
+  ],
+
+  awardFeature: {
+    title: "1st Place National · IISE Case Challenge 2025",
+    body: "Led a 5-person team from IISE Chapter 880 to first place among ~275 competitors nationwide, judged by Transportes ORTA executives and Tec de Monterrey faculty. The winning project, FuelGuard, is in the Projects section.",
+    pills: ["Institute of Industrial & Systems Engineers", "April 2025", "Team lead"]
+  },
+
+  awards: [
+    { yr: "2026", title: "IISE Gold Award, Chapter Recognition Program", body: "Awarded to ITESM Laguna Chapter 880 under my term as Student President. Signed by the IISE President and CEO." },
+    { yr: "2021 – 2025", title: "Model United Nations: 2 first places, 4 second places", body: "11 national conferences (Torreón, Saltillo, Monterrey) as Delegate, Forum President, Forum Moderator and Communications Secretary." }
+  ],
+
+  leadership: [
+    { role: "President", title: "IISE Chapter 880 · Tec de Monterrey", when: "2024 – 2026", body: "Led a 30+ member chapter to the Gold Award 2026 and the national Challenge title. Organized the Innovation Hub Congress (Apr 2026, 200+ attendees) with industry partners including John Deere and Milwaukee Tool." },
+    { role: "Founder & Director", title: "CIMTEGRA · Social Service Program", when: "Aug 2024 – Dec 2025", body: "Researched, proposed and ran the program from scratch: 31 student volunteers teaching robotics to 45+ children from low-income communities. The workshop improvements remain in active use." },
+    { role: "Peer Mentor", title: "Tecnológico de Monterrey", when: "Aug 2024 – May 2026", body: "21 mentees across two consecutive years, combining institutional group sessions with personalized one-on-one follow-up." },
+    { role: "Founder & President", title: "Xihmai · Environmental Student Group", when: "2023 – 2024", body: "15 members. Earth Day campaign, awareness talks and a clothing drive, with coverage on Tec's official news platform." }
+  ]
+};
+
+/* ==========================================================================
+   RENDER ENGINE: no need to touch anything below this line
+   ========================================================================== */
+const $ = (s, el=document) => el.querySelector(s);
+const esc = t => t;
+
+/* Stats */
+$("#heroLead").textContent = DATA.heroLead;
+$("#statsGrid").innerHTML = DATA.stats.map(s =>
+  `<div class="stat reveal"><div class="num${s.red?' red':''}">${s.num}</div><div class="lbl">${s.label}</div></div>`).join("");
+
+/* Projects */
+const chevSvg = `<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`;
+function projectCard(p, i){
+  const metrics = (p.metrics||[]).map(m=>`<div class="hm"><span class="v">${m.v}</span><span class="k">${m.k}</span></div>`).join("");
+  const phases = (p.phases||[]).map(ph=>`<div class="phase"><h5>${ph.h}</h5><p>${ph.p}</p></div>`).join("");
+  const approach = (p.approach||[]).map(a=>`<li>${a}</li>`).join("");
+  return `<article class="card reveal" data-tag="${p.tag}" tabindex="0" role="button" aria-expanded="false" aria-label="${p.title}, click to expand">
+    <div class="card-top">
+      <div class="tags"><span class="tag ${p.tag}">${p.tagLabel}</span>${p.current?'<span class="tag current">In progress</span>':''}</div>
+      <div class="chev">${chevSvg}</div>
+    </div>
+    <h3>${p.title}</h3>
+    <div class="meta">${p.meta}</div>
+    <p class="summary">${p.summary}</p>
+    <div class="headline-metrics">${metrics}</div>
+    <div class="card-body"><div class="card-body-inner"><div class="card-body-content">
+      ${p.problem?`<div class="detail-block"><h4>The problem</h4><p>${p.problem}</p></div>`:""}
+      ${phases?`<div class="detail-block"><h4>The engagement</h4>${phases}</div>`:""}
+      ${approach?`<div class="detail-block"><h4>What I did</h4><ul>${approach}</ul></div>`:""}
+      ${p.results?`<div class="detail-block"><h4>Results</h4><p>${p.results}</p></div>`:""}
+      <div class="detail-block"><h4>Stack & methods</h4><div class="stack">${(p.stack||[]).map(s=>`<span>${s}</span>`).join("")}</div></div>
+    </div></div></div>
+  </article>`;
+}
+$("#projectCards").innerHTML = DATA.projects.map(projectCard).join("");
+
+/* Project filters */
+const tagNames = { all:"All", client:"Client projects", competition:"Competitions", research:"Research" };
+const presentTags = ["all", ...new Set(DATA.projects.map(p=>p.tag))];
+$("#projectFilters").innerHTML = presentTags.map((t,i)=>
+  `<button class="filter${i===0?' on':''}" data-f="${t}">${tagNames[t]||t}</button>`).join("");
+$("#projectFilters").addEventListener("click", e=>{
+  const b = e.target.closest(".filter"); if(!b) return;
+  document.querySelectorAll(".filter").forEach(f=>f.classList.remove("on"));
+  b.classList.add("on");
+  const f = b.dataset.f;
+  document.querySelectorAll("#projectCards .card").forEach(c=>{
+    c.classList.toggle("hide", f!=="all" && c.dataset.tag!==f);
+  });
+});
+
+/* Card expand */
+document.querySelectorAll("#projectCards .card").forEach(c=>{
+  const toggle = () => {
+    const open = c.classList.toggle("open");
+    c.setAttribute("aria-expanded", open);
+  };
+  c.addEventListener("click", e=>{ if(e.target.closest("a")) return; toggle(); });
+  c.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggle(); } });
+});
+
+/* Education */
+const ed = DATA.education;
+$("#eduCard").innerHTML = `
+  <div>
+    <h3>${ed.degree}</h3>
+    <div class="org">${ed.school}</div>
+    <p style="font-size:14px;color:var(--muted)">${ed.coursework}</p>
+    <div class="grades">${ed.grades.map(g=>`<span>${g}</span>`).join("")}</div>
+  </div>
+  <div class="gpa"><div class="v">${ed.gpa}</div><div class="k">GPA ${ed.gpaScale}</div></div>`;
+
+/* Timeline */
+$("#timeline").innerHTML = DATA.timeline.map(t=>`
+  <div class="titem reveal">
+    <div class="when">${t.when}${t.now?'<span class="badge-now">Now</span>':''}</div>
+    <h3>${t.role}</h3>
+    <div class="org"><b>${t.org}</b> · ${t.place}</div>
+    <ul>${t.bullets.map(b=>`<li>${b}</li>`).join("")}</ul>
+  </div>`).join("");
+
+/* Skills */
+const icons = {
+  chart:`<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>`,
+  gear:`<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h0a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51h0a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v0a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>`,
+  globe:`<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>`,
+  users:`<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>`
+};
+$("#skillsGrid").innerHTML = `
+  <div class="skill-card reveal">
+    <h3><span class="ic r">${icons.chart}</span>Tools & platforms</h3>
+    ${DATA.skills.tools.map(t=>`<div class="skill-row"><span>${t.name}</span><span class="lvl${t.lvl==='Advanced'?' adv':''}">${t.lvl}</span></div>`).join("")}
+  </div>
+  <div class="skill-card reveal">
+    <h3><span class="ic b">${icons.gear}</span>Methods & frameworks</h3>
+    <div class="chips">${DATA.skills.methods.map(m=>`<span>${m}</span>`).join("")}</div>
+  </div>
+  <div class="skill-card reveal">
+    <h3><span class="ic g">${icons.globe}</span>Languages</h3>
+    ${DATA.skills.languages.map(l=>`<div class="lang-row"><span>${l.lang} <span class="cert">${l.cert}</span></span><span class="lvl-pill${l.native?' native':''}">${l.lvl}</span></div>`).join("")}
+  </div>
+  <div class="skill-card reveal">
+    <h3><span class="ic a">${icons.users}</span>How I work</h3>
+    <div class="chips">${DATA.skills.soft.map(s=>`<span>${s}</span>`).join("")}</div>
+  </div>`;
+
+/* Certifications */
+$("#certGrid").innerHTML = DATA.certifications.map(c=>{
+  const inner = `
+    <div class="belt ${c.belt}"></div>
+    <div>
+      <h3>${c.title}</h3>
+      <div class="sub">${c.sub}</div>
+      ${c.link?`<span class="view">View certificate ↗</span>`:""}
+      ${c.progress?`<span class="prog">In progress</span>`:""}
+    </div>`;
+  return c.link
+    ? `<a class="cert reveal" href="${c.link}" target="_blank" rel="noopener">${inner}</a>`
+    : `<div class="cert reveal">${inner}</div>`;
+}).join("");
+
+/* Awards */
+const af = DATA.awardFeature;
+$("#awardFeature").innerHTML = `
+  <div class="award-feature reveal">
+    <div class="big-rank">1st<small>Nationwide</small></div>
+    <div>
+      <h3>${af.title}</h3>
+      <p>${af.body}</p>
+      <div class="pillrow">${af.pills.map(p=>`<span>${p}</span>`).join("")}</div>
+    </div>
+  </div>`;
+$("#awardGrid").innerHTML = DATA.awards.map(a=>`
+  <div class="award reveal"><div class="yr">${a.yr}</div><h3>${a.title}</h3><p>${a.body}</p></div>`).join("");
+$("#leadGrid").innerHTML = DATA.leadership.map(l=>`
+  <div class="leadc reveal"><div class="role">${l.role}</div><h3>${l.title}</h3><div class="when">${l.when}</div><p>${l.body}</p></div>`).join("");
+
+/* Scroll reveal */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+},{threshold:.08, rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* Active nav link on scroll */
+const sections = ["home","projects","experience","skills","awards"];
+const navAs = document.querySelectorAll("#navLinks a");
+const spy = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navAs.forEach(a=>a.classList.toggle("active", a.getAttribute("href")==="#"+e.target.id));
+    }
+  });
+},{rootMargin:"-40% 0px -55% 0px"});
+sections.forEach(id=>{ const el=document.getElementById(id); if(el) spy.observe(el); });
+</script>
+</body>
+</html>
